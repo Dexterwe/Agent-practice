@@ -11,6 +11,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from sentence_transformers import SentenceTransformer
 
+from functools import lru_cache
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 def generate_answer(question: str, context: str) -> str:
@@ -47,7 +49,7 @@ def generate_answer(question: str, context: str) -> str:
         if block.type == "text"
     )
 
-def retrieve_chunks(question: str, chunks: list[Document], embeddings, model: SentenceTransformer, top_k: int = 3) -> list[dict]:
+def retrieve_chunks(question: str, chunks: list[Document], embeddings, model: SentenceTransformer, top_k: int = 2) -> list[dict]:
     query_embedding = model.encode(
         "为这个句子生成表示以用于检索相关文章：" + question,
         normalize_embeddings=True,
@@ -73,15 +75,24 @@ def retrieve_chunks(question: str, chunks: list[Document], embeddings, model: Se
 
     return results
 
-def main():
-    path = PROJECT_ROOT / "practice/RAG/knowledge/agent_workflow.md"
+@lru_cache(maxsize=1)
+def build_knowledge_index():
+    
+    knowledge_dir = PROJECT_ROOT / "practice/RAG/knowledge"
 
-    document = Document(
-        page_content=path.read_text(encoding="utf-8"),
-        metadata={
-            "source": path.relative_to(PROJECT_ROOT).as_posix(),
-        },
-    )
+    documents = []
+
+    for path in sorted(knowledge_dir.glob("*.md")):
+        documents.append(
+            Document(
+                page_content=path.read_text(encoding="utf-8"),
+                metadata={
+                    "source": path.relative_to(PROJECT_ROOT).as_posix(),
+                },
+            )
+        )
+    if not documents:
+        raise ValueError("knowledge 目录中没有 Markdown 文档")
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=200,
@@ -90,7 +101,7 @@ def main():
         add_start_index=True,
     )
 
-    chunks = splitter.split_documents([document])
+    chunks = splitter.split_documents(documents)
 
     model = SentenceTransformer(
         "BAAI/bge-small-zh-v1.5",
@@ -107,13 +118,32 @@ def main():
     print("向量数组形状：", embeddings.shape)
     print("第一个片段的前 8 个数：", embeddings[0][:8])
 
-    question = "这个项目的生产服务器部署在哪个城市？"
-    results = retrieve_chunks(
+
+    return model,chunks,embeddings
+
+def search_knowledge(question: str, top_k: int = 2) -> list[dict]:
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("question 必须是非空字符串")
+
+    if type(top_k) is not int or not 1 <= top_k <= 5:
+        raise ValueError("top_k 必须是 1 到 5 之间的整数")
+
+    model, chunks, embeddings = build_knowledge_index()
+
+    return retrieve_chunks(
         question=question,
         chunks=chunks,
         embeddings=embeddings,
         model=model,
-        top_k=2,
+        top_k=top_k,
+    )
+
+def main():
+    
+    question = "这个项目的生产服务器部署在哪个城市？"
+    results = search_knowledge(
+        question=question,
+        top_k=2
     )
 
     context_parts = []

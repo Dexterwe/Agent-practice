@@ -8,6 +8,7 @@ from paths import resolve_project_path
 from preview_replace import preview_replace
 from replace_text import replace_text
 from run_tests import run_tests
+from RAG.chroma_search import search_knowledge
 
 def exexute_tool(project_root: str, tool: str, arguments: dict) -> dict:
     """统一工具分发；通过此入口调用的路径会先经过项目根目录检查。"""
@@ -17,7 +18,8 @@ def exexute_tool(project_root: str, tool: str, arguments: dict) -> dict:
       "read_file": read_file,
       "preview_replace":preview_replace,
       "replace_text":replace_text,
-      "run_tests":run_tests
+      "run_tests":run_tests,
+      "search_knowledge": search_knowledge
     }
     if not isinstance(tool, str) or tool not in handlers:
         return {"ok": False, "error": "未知工具"}
@@ -26,7 +28,11 @@ def exexute_tool(project_root: str, tool: str, arguments: dict) -> dict:
     try:
         # 复制参数，避免修改调用方保存的原始工具请求。
         tool_arguments = arguments.copy()
-
+        if tool == "search_knowledge":
+            return {
+                "ok": True,
+                "data": handlers[tool](**tool_arguments),
+            }
         if tool == "run_tests":
             if tool_arguments:
                 raise ToolError("run_tests 不接受参数")
@@ -51,7 +57,7 @@ def exexute_tool(project_root: str, tool: str, arguments: dict) -> dict:
 def main():
     parser = argparse.ArgumentParser(description="运行一个本地项目工具")
     parser.add_argument("project_root", help="允许访问的项目根目录")
-    parser.add_argument("tool", choices=["list_files", "search_code", "read_file","preview_replace","replace_text","run_tests"])
+    parser.add_argument("tool", choices=["list_files", "search_code", "read_file", "preview_replace", "replace_text","run_tests", "search_knowledge"])
     parser.add_argument("arguments", nargs="?", default="{}", help="JSON 格式工具参数")
     
     args = parser.parse_args()

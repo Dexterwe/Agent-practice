@@ -25,12 +25,15 @@ class AgentState(TypedDict):
     pending_tool_results: list[dict]
     pending_changes: list[dict]
     approved: bool
+    tool_call_count: int
 
 def format_result(state: AgentState, max_requests: int) -> dict:
     if state["stop_reason"] == "end_turn":
         return {
             "status": "end_turn",
             "answer": state["answer"],
+            "model_requests": state["request_count"],
+            "tool_calls": state.get("tool_call_count", 0),
         }
 
     if (
@@ -43,11 +46,15 @@ def format_result(state: AgentState, max_requests: int) -> dict:
                 f"已达到 {max_requests} 次模型请求上限，"
                 "尚未收到模型的最终回答，请查看最近的工具执行结果。"
             ),
+            "model_requests": state["request_count"],
+            "tool_calls": state.get("tool_call_count", 0),
         }
 
     return {
         "status": "stopped",
         "answer": f"模型停止，原因：{state['stop_reason']}",
+        "model_requests": state["request_count"],
+        "tool_calls": state.get("tool_call_count", 0),
     }
 
 def prepare_tools(state: AgentState) -> dict:
@@ -168,6 +175,11 @@ def build_graph(client, model: str,checkpointer,max_requests: int = 10):
             tool_choice={"type": "auto"},
             messages=state["messages"],
         )
+        new_tool_calls = sum(
+            1
+            for block in response.content
+            if block.type == "tool_use"
+        )
 
         assistant_message = {
             "role": "assistant",
@@ -187,6 +199,7 @@ def build_graph(client, model: str,checkpointer,max_requests: int = 10):
               "messages": [assistant_message],
               "stop_reason": response.stop_reason,
               "request_count": state["request_count"] + 1,
+              "tool_call_count": state.get("tool_call_count", 0) + new_tool_calls,
               "answer": answer,
               "pending_tool_results": [],
               "pending_changes": [],
@@ -303,6 +316,7 @@ def run_graph_agent(task: str,thread_id: str, max_requests: int = 10) -> dict:
         "pending_tool_results": [],
         "pending_changes": [],
         "approved": False,
+        "tool_call_count": 0
     }
     path = Path(__file__).parent / "agent_checkpoints.sqlite"
     with(SqliteSaver.from_conn_string(str(path)) as checkpointer ,
@@ -375,6 +389,8 @@ def run_graph_agent(task: str,thread_id: str, max_requests: int = 10) -> dict:
                 ensure_ascii=False,
                 indent=2,
             ),
+            "model_requests": state["request_count"],
+            "tool_calls": state.get("tool_call_count", 0),
         }
     return format_result(state, max_requests)
 
@@ -435,6 +451,8 @@ def resume_graph_agent(
                 ensure_ascii=False,
                 indent=2,
             ),
+            "model_requests": state["request_count"],
+            "tool_calls": state.get("tool_call_count", 0),
         }
 
     return format_result(state, max_requests)

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T08:32:26.109557+00:00",
+  "title": "Design System: 本地 Agent 任务工作台",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "accent"
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "accent-hover"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas"
+      },
+      "composer": {
+        "role": "neutral",
+        "displayName": "composer"
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "field-border"
+      },
+      "field-placeholder": {
+        "role": "neutral",
+        "displayName": "field-placeholder"
+      },
+      "subdued-bg": {
+        "role": "neutral",
+        "displayName": "subdued-bg"
+      },
+      "disabled-bg": {
+        "role": "neutral",
+        "displayName": "disabled-bg"
+      },
+      "disabled-ink": {
+        "role": "neutral",
+        "displayName": "disabled-ink"
+      },
+      "secondary-border": {
+        "role": "neutral",
+        "displayName": "secondary-border"
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "secondary-ink"
+      },
+      "secondary-hover-bg": {
+        "role": "neutral",
+        "displayName": "secondary-hover-bg"
+      },
+      "secondary-hover-border": {
+        "role": "neutral",
+        "displayName": "secondary-hover-border"
+      },
+      "status-ink": {
+        "role": "neutral",
+        "displayName": "status-ink"
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "code-bg"
+      },
+      "inline-code-bg": {
+        "role": "neutral",
+        "displayName": "inline-code-bg"
+      },
+      "inline-code-ink": {
+        "role": "neutral",
+        "displayName": "inline-code-ink"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "页面标题",
+        "purpose": "桌面 28px，手机 24px。"
+      },
+      "title": {
+        "displayName": "分区标题",
+        "purpose": "输入标签与执行结果标题。"
+      },
+      "body": {
+        "displayName": "结果正文",
+        "purpose": "Markdown 回答，手机缩小到 13px。"
+      },
+      "label": {
+        "displayName": "操作文字",
+        "purpose": "主要与次要按钮。"
+      },
+      "hint": {
+        "displayName": "辅助说明",
+        "purpose": "需要较宽松行高的中文说明。"
+      },
+      "code": {
+        "displayName": "代码与差异",
+        "purpose": "代码块、差异与原始响应。"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-transition",
+        "value": "background-color 150ms ease, border-color 150ms ease",
+        "purpose": "按钮悬停背景与边线过渡。"
+      },
+      {
+        "name": "loader-spin",
+        "value": "spin 1s linear infinite",
+        "purpose": "加载圈旋转，spin 的终态为 transform: rotate(360deg)。"
+      },
+      {
+        "name": "status-pulse",
+        "value": "pulse 1.6s ease-in-out infinite",
+        "purpose": "执行中状态点，pulse 的 50% 关键帧为 opacity: .35。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1300px"
+      },
+      {
+        "name": "compact-max",
+        "value": "850px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "主要按钮",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "提交任务或同意本批文件修改。",
+      "html": "<button class=\"ds-button\">同意并继续</button>",
+      "css": ".ds-button{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:13px;font-weight:500;line-height:1.5;min-height:42px;border-radius:7px;padding:10px 18px;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease;background:var(--accent,#23654e);color:#fff}.ds-button:hover:not(:disabled){background:var(--accent-hover,#174b39)}.ds-button:focus-visible{outline:2px solid var(--accent,#23654e);outline-offset:4px;}.ds-button:disabled{cursor:not-allowed;background:#e2e8e1;color:#667367}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
+    },
+    {
+      "name": "次要按钮",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "拒绝本批修改并继续，或创建新任务。",
+      "html": "<button class=\"ds-button\">拒绝并继续</button>",
+      "css": ".ds-button{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:13px;font-weight:500;line-height:1.5;min-height:42px;border-radius:7px;padding:10px 18px;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease;background:var(--paper,#ffffff);color:#355443;border-color:#bac8be}.ds-button:hover:not(:disabled){background:#edf3ed;border-color:#8ca596}.ds-button:focus-visible{outline:2px solid var(--accent,#23654e);outline-offset:4px;}.ds-button:disabled{cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
+    },
+    {
+      "name": "任务输入",
+      "kind": "input",
+      "refersTo": "task-input",
+      "description": "中文自然语言多行任务框；执行后为只读态。",
+      "html": "<label class=\"ds-label\" for=\"ds-task\">交给 Agent 的任务</label><p class=\"ds-hint\" id=\"ds-hint\">具体说明目标、文件或需要查询的问题。</p><textarea class=\"ds-task\" id=\"ds-task\" aria-describedby=\"ds-hint\" placeholder=\"例如：根据知识文档，说明恢复审批后请求次数如何计算。\"></textarea>",
+      "css": ".ds-label{display:block;font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:15px;font-weight:600;color:var(--ink,#24362f)}.ds-hint{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:12px;color:var(--muted,#63716a);line-height:1.8;margin:8px 0 16px}.ds-task{display:block;box-sizing:border-box;width:100%;min-height:190px;padding:14px;border:1px solid #becbc1;border-radius:8px;background:var(--paper,#ffffff);color:var(--ink,#24362f);resize:vertical;font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:14px;line-height:1.9;caret-color:var(--accent,#23654e)}.ds-task::placeholder{color:#6e7b73}.ds-task:read-only{background:#f0f3ef;border-color:var(--line,#dfe5df)}.ds-task:focus-visible{outline:2px solid var(--accent,#23654e);outline-offset:4px;}@media(max-width:680px){.ds-task{min-height:135px}}"
+    },
+    {
+      "name": "顶部导航",
+      "kind": "nav",
+      "description": "品牌入口与 API 文档链接；手机隐藏说明文字。",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"/\"><svg class=\"ds-mark\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11 7H7v18h4M21 7h4v18h-4M12 20l4-8 4 8m-6-3h4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>本地 Agent</span></a><span class=\"ds-caption\">任务与文件审批</span><a class=\"ds-docs\" href=\"http://127.0.0.1:8000/docs\" target=\"_blank\" rel=\"noopener noreferrer\">API 文档</a></nav>",
+      "css": ".ds-nav{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;min-height:82px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line,#dfe5df)}.ds-brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--ink,#24362f);text-decoration:none}.ds-mark{width:36px;height:36px;color:var(--accent,#23654e);flex-shrink:0}.ds-caption{font-size:13px;color:var(--muted,#63716a);padding-left:22px;border-left:1px solid var(--line,#dfe5df)}.ds-docs{margin-left:auto;font-size:13px;color:var(--accent,#23654e);text-decoration:none;text-underline-offset:4px}.ds-docs:hover{text-decoration:underline}.ds-brand:focus-visible,.ds-docs:focus-visible{outline:2px solid var(--accent,#23654e);outline-offset:4px;}@media(max-width:680px){.ds-nav{min-height:68px;gap:10px}.ds-brand{font-size:16px;gap:6px}.ds-mark{width:30px;height:30px}.ds-caption{display:none}.ds-docs{font-size:12px}}"
+    },
+    {
+      "name": "状态标签",
+      "kind": "chip",
+      "refersTo": "status-neutral",
+      "description": "文字与小圆点共同表达等待、执行、回答及审批状态。",
+      "html": "<div class=\"ds-status-row\"><span class=\"ds-status\"><span class=\"ds-dot\"></span>等待任务</span><span class=\"ds-status ds-complete\"><span class=\"ds-dot\"></span>已收到回答</span><span class=\"ds-status ds-warning\"><span class=\"ds-dot\"></span>等待你审批</span></div>",
+      "css": ".ds-status-row{display:flex;gap:12px;flex-wrap:wrap}.ds-status{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:5px;font-size:11px;font-weight:500;background:#f0f3ef;color:#5a695f}.ds-dot{display:block;width:5px;height:5px;border-radius:50%;background:currentColor}.ds-complete{color:#226044;background:#eaf4ec}.ds-warning{color:#85541b;background:#fbf1df}"
+    },
+    {
+      "name": "工作区容器",
+      "kind": "card",
+      "refersTo": "workbench",
+      "description": "一个共享细边框包住任务输入与结果，无阴影。",
+      "html": "<section class=\"ds-workbench\"><aside class=\"ds-composer\"><label class=\"ds-title\">交给 Agent 的任务</label><p class=\"ds-note\">具体说明目标、文件或需要查询的问题。</p></aside><div class=\"ds-result\"><header class=\"ds-result-heading\"><h2 class=\"ds-title\">执行结果</h2></header></div></section>",
+      "css": ".ds-workbench{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;color:var(--ink,#24362f);display:grid;grid-template-columns:320px minmax(0,1fr);align-items:stretch;background:var(--paper,#ffffff);border:1px solid var(--line,#dfe5df);border-radius:14px;min-height:600px;overflow:clip}.ds-composer{padding:28px 24px;border-right:1px solid var(--line,#dfe5df);background:#fafbf9}.ds-title{display:block;font-size:15px;font-weight:600;margin:0}.ds-note{font-size:12px;color:var(--muted,#63716a);line-height:1.8;margin:8px 0 16px}.ds-result{min-width:0}.ds-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:20px 30px;box-sizing:border-box;border-bottom:1px solid var(--line,#dfe5df)}@media(min-width:1300px){.ds-workbench{grid-template-columns:350px minmax(0,1fr)}.ds-composer{padding:30px}}@media(max-width:850px){.ds-workbench{grid-template-columns:285px minmax(0,1fr)}.ds-composer{padding:24px 20px}.ds-result-heading{padding-left:22px;padding-right:22px}}@media(max-width:680px){.ds-workbench{grid-template-columns:minmax(0,1fr)}.ds-composer{border-right:0;border-bottom:1px solid var(--line,#dfe5df);padding:22px 20px}.ds-result-heading{min-height:68px;padding:18px 20px}}"
+    },
+    {
+      "name": "内联审批差异",
+      "kind": "custom",
+      "refersTo": "diff",
+      "description": "逐文件展示路径、原始差异行和语义底色；代码区可键盘聚焦。",
+      "html": "<article class=\"ds-file\"><h4 class=\"ds-path\">/mock/practice/demo_target.py</h4><pre class=\"ds-diff\" tabindex=\"0\" aria-label=\"文件差异\"><code><span class=\"ds-header\">--- before.txt</span><span class=\"ds-header\">+++ after.txt</span><span class=\"ds-hunk\">@@ -1 +1 @@</span><span class=\"ds-remove\">-message = &quot;你好，Agent&quot;</span><span class=\"ds-add\">+message = &quot;你好，Python Agent&quot;</span></code></pre></article>",
+      "css": ".ds-file{margin-top:22px;border:1px solid var(--line,#dfe5df);border-radius:8px;overflow:hidden;color:var(--ink,#24362f)}.ds-path{font-family:'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;font-size:11px;font-weight:500;margin:0;padding:11px 14px;background:#f3f5f1;border-bottom:1px solid var(--line,#dfe5df);overflow-wrap:anywhere;line-height:1.8}.ds-diff{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', monospace;font-size:12px;line-height:1.9;overflow-x:auto;margin:0;padding:14px 0;background:#fdfefd}.ds-diff code{display:block;min-width:max-content;font-family:inherit}.ds-diff code>span{display:block;min-width:100%;min-height:1.9em;padding:0 14px;box-sizing:border-box}.ds-add{background:#e6f4e8;color:#21613a}.ds-remove{background:#fcebe8;color:#934638}.ds-hunk{color:#436780;background:#eef5fa}.ds-header{color:#5c6d61}.ds-diff:focus-visible{outline:2px solid var(--accent,#23654e);outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "任务工作台",
+    "overview": "此处沿用页面已有标题作为描述，不新增品牌隐喻。界面把中文任务、执行结果和可核对的代码差异置于同一个工作区。正文与辅助信息有明确层级，绿色集中用于主要操作、链接和执行状态。\n\n这是对当前实现的记录：灰白底色、细边线和小幅圆角构成平面容器；审批直接展开在结果区。代码和响应使用等宽字体，说明文字使用中文优先的无衬线字体。页面不依赖照片、装饰插画或浮层来建立层级。",
+    "keyCharacteristics": [
+      "中文优先，任务、结果和状态可直接扫描。",
+      "绿色操作色，灰白容器，语义明确的差异行底色。",
+      "代码使用等宽字体，长行在代码块内部横向滚动。",
+      "桌面左右分栏，手机依照输入、结果的顺序上下排列。"
+    ],
+    "rules": [
+      {
+        "name": "The State Text Rule",
+        "body": "状态必须保留可读文字，差异必须保留 `+`、`-`、`@@` 等原始标识；颜色提供辅助识别。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** 使用现有前置令牌维护灰白层级、深绿色操作和语义差异色。",
+      "**Do** 在窄屏保留输入在前、结果在后的阅读顺序。",
+      "**Do** 让代码差异保留等宽字体、前缀和可横向滚动的原始行。",
+      "**Do** 为可操作控件保留可见焦点，为状态保留文字说明。",
+      "**Do** 让审批问题、文件路径、差异和决定按钮在结果区内连贯出现。"
+    ],
+    "donts": [
+      "**Don't** 为当前平面容器添加阴影、装饰渐变或新的品牌色。",
+      "**Don't** 仅凭颜色区分等待、错误、成功或差异操作。",
+      "**Don't** 用超出容器的长代码行撑宽整个页面。",
+      "**Don't** 在这个最小任务页新增营销、账户或任务队列界面。",
+      "**Don't** 把加载动画或绿色状态标签表达为未经后端确认的进度与写入成功。"
+    ]
+  }
+}

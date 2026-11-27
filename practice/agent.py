@@ -159,6 +159,33 @@ TOOLS = [
         "required": [],
         "additionalProperties": False,
     },
+  },
+  {
+    "name": "search_knowledge",
+    "description": (
+        "按问题语义检索本教学项目的知识文档，"
+        "内容包括任务入口、会话持久化、文件修改审批、模型请求次数和代码工具选择。"
+        "返回相关片段的正文、来源、起始位置和相似度分数。"
+        "检索结果可能不足以回答问题，需要根据正文判断；"
+        "使用资料回答时请注明来源。"
+    ),
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "question": {
+                "type": "string",
+                "description": "需要搜索的知识问题，不能为空",
+            },  
+            "top_k": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5,
+                  "description": "最多返回的知识片段数量，取值范围为 1 到 5，省略时使用 2",
+              }
+        },
+        "required": ["question"],
+        "additionalProperties": False
+    }
   }
 ]
 

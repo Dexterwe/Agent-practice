@@ -7,6 +7,8 @@ from anthropic import APIError
 from replace_approval import start_replace_approval, resume_replace_approval
 from errors import ToolError
 
+from time import perf_counter
+
 app = FastAPI()
 
 class TaskRequest(BaseModel):
@@ -16,6 +18,21 @@ class TaskRequest(BaseModel):
 class TaskResponse(BaseModel):
     status: str
     answer: str
+    elapsed_ms: float | None = Field(
+        default=None,
+        ge=0,
+        description="本次请求中 Agent 函数的执行耗时，单位毫秒",
+    )
+    model_requests: int | None = Field(
+        default=None,
+        ge=0,
+        description="当前任务累计的模型请求轮数",
+    )
+    tool_calls: int | None = Field(
+        default=None,
+        ge=0,
+        description="当前任务累计的模型工具调用请求数量",
+    )
 
 class ApprovalDecisionRequest(BaseModel):
     thread_id: str = Field(min_length=1)
@@ -26,6 +43,14 @@ class ReplaceApprovalRequest(BaseModel):
     old_text: str = Field(min_length=1)
     new_text: str
     thread_id: str = Field(min_length=1)
+
+def run_with_timing(handler,**kwargs) -> dict:
+    start_time = perf_counter()
+    result = handler(**kwargs)
+    elapsed_time = (perf_counter() - start_time) * 1000
+    result["elapsed_ms"] = elapsed_time
+    return result
+
 
 @app.post("/approvals", response_model=TaskResponse)
 def create_approval(body: ReplaceApprovalRequest):
@@ -63,7 +88,11 @@ def decide_approval(body: ApprovalDecisionRequest):
 @app.post("/tasks",response_model=TaskResponse)
 def create_task(body: TaskRequest):
     try:
-        return run_graph_agent(body.task, thread_id=body.thread_id)
+        return run_with_timing(
+            run_graph_agent,
+            task=body.task,
+            thread_id=body.thread_id,
+        )
     except ValueError as error:
         raise HTTPException(
             status_code=409,
@@ -78,7 +107,8 @@ def create_task(body: TaskRequest):
 @app.post("/tasks/resume", response_model=TaskResponse)
 def resume_task(body: ApprovalDecisionRequest):
     try:
-        return resume_graph_agent(
+        return run_with_timing(
+            resume_graph_agent,
             thread_id=body.thread_id,
             approved=body.approved,
         )
