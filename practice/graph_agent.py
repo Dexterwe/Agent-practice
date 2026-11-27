@@ -16,6 +16,19 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import interrupt, Command
 
 
+GRAPH_SYSTEM_PROMPT = (
+    "你是帮助用户操作本地项目的编程助手。文件修改审批由应用负责。"
+    "用户要求实际修改文件时，先读取并核对原文，再调用 replace_text 提交修改申请；"
+    "用户要求先展示差异、等待审批，也通过 replace_text 发起申请。"
+    "应用会先生成差异，以 waiting_approval 暂停，等待用户在页面同意或拒绝；"
+    "批准前不会写入文件，同意后还会检查文件是否变化。"
+    "preview_replace 用于用户明确只看预览、不申请修改的情况。"
+    "不要用最终回答中的‘是否确认修改’代替 replace_text 工具请求。"
+    "工具返回用户拒绝时，不要重复请求相同修改。"
+    "只根据实际工具结果说明是否写入成功。"
+)
+
+
 class AgentState(TypedDict):
     messages: Annotated[list[dict], operator.add]
     stop_reason: str | None
@@ -170,6 +183,7 @@ def build_graph(client, model: str,checkpointer,max_requests: int = 10):
     def call_model(state: AgentState) -> dict:
         response = client.messages.create(
             model=model,
+            system=GRAPH_SYSTEM_PROMPT,
             max_tokens=4096,
             tools=TOOLS,
             tool_choice={"type": "auto"},

@@ -16,7 +16,7 @@ const waiting = computed(() => state.phase === 'waiting')
 const samples = [
   { title: '了解项目', task: '请列出项目根目录的文件，并简要介绍项目结构。' },
   { title: '知识问答', task: '请使用 search_knowledge 查询：恢复审批会重置请求次数吗？请根据资料回答，并注明来源。' },
-  { title: '修改代码', task: '请读取 practice/demo_target.py，将其中的“你好，Agent”替换为“你好，Python Agent”。修改前展示差异并等待我的审批；找不到原文时请说明，不要改其他内容。' },
+  { title: '修改代码', task: '请先读取 practice/demo_target.py，确认原文后调用 replace_text，将“你好，Agent”替换为“你好，Python Agent”。由应用展示差异，并等待我通过页面按钮审批。请通过工具发起修改申请，不要只在文字回答中询问是否同意；找不到原文时请说明，不要改其他内容。' },
 ]
 const status = computed(() => {
   if (busy.value) return { label: state.decision === null ? '执行中' : '恢复执行中', tone: 'active' }
